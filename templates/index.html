@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #0f172a,
+                #1e293b,
+                #334155
+            );
+
+            overflow: hidden;
+        }
+
+        .background-circle{
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+
+        .circle1{
+            width: 300px;
+            height: 300px;
+            background: #3b82f6;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle2{
+            width: 350px;
+            height: 350px;
+            background: #8b5cf6;
+            bottom: -120px;
+            right: -120px;
+        }
+
+        .container{
+
+            width: 90%;
+            max-width: 650px;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            background: rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            box-shadow:
+                0 8px 32px rgba(0,0,0,0.35);
+
+            color: white;
+
+            position: relative;
+            z-index: 10;
+        }
+
+        .title{
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .subtitle{
+            text-align: center;
+            margin-bottom: 35px;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        textarea{
+
+            width: 100%;
+            min-height: 180px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            font-size: 16px;
+
+            resize: none;
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+        }
+
+        textarea::placeholder{
+            color: #cbd5e1;
+        }
+
+        textarea:focus{
+            border: 1px solid #60a5fa;
+            box-shadow: 0 0 15px rgba(96,165,250,0.5);
+        }
+
+        .button-container{
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button{
+
+            padding: 14px 35px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            color: white;
+
+            background: linear-gradient(
+                135deg,
+                #3b82f6,
+                #8b5cf6
+            );
+
+            transition: 0.3s ease;
+        }
+
+        button:hover{
+
+            transform: translateY(-3px) scale(1.02);
+
+            box-shadow:
+                0 10px 25px rgba(59,130,246,0.5);
+
+        }
+
+        .result-box{
+
+            margin-top: 35px;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.1);
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+        }
+
+        .result-title{
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .result-text{
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .positive{
+            color: #4ade80;
+        }
+
+        .negative{
+            color: #f87171;
+        }
+
+        .neutral{
+            color: #facc15;
+        }
+
+        .footer{
+            margin-top: 30px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px){
+
+            .container{
+                padding: 25px;
+            }
+
+            .title{
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="background-circle circle1"></div>
+    <div class="background-circle circle2"></div>
+
+    <div class="container">
+
+        <h1 class="title">
+            Sentiment Analysis AI
+        </h1>
+
+        <p class="subtitle">
+            Menganalisis teks sentimen berbasis Machine Learning
+        </p>
+
+        <form action="/predict" method="post">
+
+            <textarea
+                name="text"
+                placeholder="Type your comment here..."
+            >{{ text if text else '' }}</textarea>
+
+            <div class="button-container">
+
+                <button type="submit">
+                    Analyze Sentiment
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result-box">
+
+            <div class="result-title">
+                Prediction Result
+            </div>
+
+            <div class="result-text
+                {% if prediction == 'positive' %}
+                    positive
+                {% elif prediction == 'negative' %}
+                    negative
+                {% else %}
+                    neutral
+                {% endif %}
+            ">
+
+                {{ prediction }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            Cloud Computing Final Project • FastAPI • Machine Learning • Docker
+        </div>
+
+    </div>
+
+</body>
+
+</html>
